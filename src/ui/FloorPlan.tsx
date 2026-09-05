@@ -1,5 +1,6 @@
 "use client";
 
+import { FullSeating } from "./BookNotice";
 import {
   occupiedTableIds,
   type BookingDraft,
@@ -112,6 +113,7 @@ export function FloorPlan({
           );
         })}
       </div>
+      {taken.size >= restaurant.tables.length ? <FullSeating /> : null}
     </div>
   );
 }
