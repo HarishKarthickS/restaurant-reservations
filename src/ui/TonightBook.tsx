@@ -16,15 +16,12 @@ export function TonightBook({
   const cancelled = reservations.filter((item) => item.status === "cancelled");
 
   return (
-    <aside
-      className="mt-8 border-t pt-6"
-      style={{ borderColor: "rgba(244,240,228,0.18)" }}
-    >
-      <p className="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-[color:var(--tomato)]">
-        The board
+    <aside className="mt-2 border-t border-line pt-8">
+      <p className="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-muted">
+        Tonight
       </p>
-      <h2 className="mb-4 font-[family-name:var(--font-display)] text-3xl text-[color:var(--chalk)]">
-        Names we are holding
+      <h2 className="mb-4 font-[family-name:var(--font-display)] text-2xl text-ink">
+        Reservations
       </h2>
       {live.length === 0 ? (
         <EmptyBook />
@@ -36,25 +33,24 @@ export function TonightBook({
             return (
               <li
                 key={reservation.id}
-                className="chalk-box flex flex-wrap items-center justify-between gap-3 rounded-sm px-3 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-canvas/60 px-4 py-3"
               >
                 <div>
-                  <p className="font-[family-name:var(--font-display)] text-xl">
+                  <p className="font-[family-name:var(--font-display)] text-lg">
                     {reservation.guestName}
                   </p>
-                  <p className="text-sm text-[color:var(--chalk-muted)]">
+                  <p className="text-sm text-muted">
                     Table {table?.label ?? "?"} · {slot?.label} · {reservation.partySize}{" "}
-                    {reservation.partySize === 1 ? "cover" : "covers"}
+                    {reservation.partySize === 1 ? "guest" : "guests"}
                     {reservation.note ? ` · ${reservation.note}` : ""}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onCancel(reservation.id)}
-                  className="rounded-sm border px-3 py-1.5 text-[0.7rem] tracking-[0.12em] uppercase"
-                  style={{ borderColor: "var(--tomato)", color: "var(--tomato)" }}
+                  className="rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted hover:border-accent hover:text-accent"
                 >
-                  Wipe off
+                  Cancel
                 </button>
               </li>
             );
@@ -62,9 +58,9 @@ export function TonightBook({
         </ul>
       )}
       {cancelled.length > 0 ? (
-        <p className="mt-4 text-sm text-[color:var(--dust)]">
-          {cancelled.length} wiped{" "}
-          {cancelled.length === 1 ? "name" : "names"} tonight.
+        <p className="mt-4 text-sm text-muted">
+          {cancelled.length} cancelled {cancelled.length === 1 ? "booking" : "bookings"}{" "}
+          tonight.
         </p>
       ) : null}
     </aside>

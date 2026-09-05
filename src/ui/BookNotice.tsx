@@ -11,11 +11,11 @@ export function BookNotice({
   return (
     <p
       role={error ? "alert" : "status"}
-      className="rounded-sm border px-3 py-2 text-sm leading-6"
+      className="rounded-lg border px-3 py-2 text-sm leading-6"
       style={{
-        borderColor: error ? "var(--tomato)" : "rgba(244,240,228,0.4)",
-        background: error ? "rgba(226,61,40,0.12)" : "rgba(244,240,228,0.08)",
-        color: error ? "var(--tomato)" : "var(--chalk)",
+        borderColor: error ? "var(--accent)" : "var(--line)",
+        background: error ? "rgba(227, 28, 61, 0.06)" : "var(--canvas)",
+        color: error ? "var(--accent)" : "var(--ink)",
       }}
     >
       {children}
@@ -25,16 +25,12 @@ export function BookNotice({
 
 export function EmptyBook() {
   return (
-    <div
-      className="rounded-sm border border-dashed px-5 py-8 text-center"
-      style={{ borderColor: "rgba(244,240,228,0.35)" }}
-    >
-      <p className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--chalk)]">
-        Board is wiped clean
+    <div className="rounded-xl border border-dashed border-line px-5 py-8 text-center">
+      <p className="font-[family-name:var(--font-display)] text-xl text-ink">
+        No reservations yet
       </p>
-      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[color:var(--chalk-muted)]">
-        First seating is at half past five. Circle a table box, a time box, and
-        a name — we chalk it before the bread comes out.
+      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
+        Pick a table, party size, and time, then add a guest name to confirm.
       </p>
     </div>
   );
@@ -42,9 +38,8 @@ export function EmptyBook() {
 
 export function FullSeating() {
   return (
-    <p className="mt-3 text-sm text-[color:var(--tomato)]">
-      Every box at this seating is spoken for. Try the next half hour, or ask
-      the garden for a later turn.
+    <p className="mt-3 text-sm text-accent">
+      Every table is booked for this time. Try another slot.
     </p>
   );
 }

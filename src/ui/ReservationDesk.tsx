@@ -14,6 +14,7 @@ import {
 } from "@/data";
 import type { BookingDraft } from "@/domain";
 import { BookNotice } from "./BookNotice";
+import { DateStrip } from "./DateStrip";
 import { FloorPlan } from "./FloorPlan";
 import { PartySize } from "./PartySize";
 import { ReservationSlip } from "./ReservationSlip";
@@ -61,7 +62,10 @@ export function ReservationDesk() {
     persistBook(reservations);
     setBook({ ...book, reservations });
     setDraft({ ...emptyDraft, slotId: draft.slotId, partySize: draft.partySize });
-    setFlash({ tone: "ok", text: `Table held for ${result.reservation.guestName}.` });
+    setFlash({
+      tone: "ok",
+      text: `Reservation confirmed for ${result.reservation.guestName}.`,
+    });
     setBusy(false);
   }
 
@@ -73,11 +77,11 @@ export function ReservationDesk() {
     }
     persistBook(result.reservations);
     setBook({ ...book, reservations: result.reservations });
-    setFlash({ tone: "ok", text: "That table is back on the floor." });
+    setFlash({ tone: "ok", text: "Reservation cancelled." });
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+    <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
       <FloorPlan
         restaurant={book.restaurant}
         reservations={book.reservations}
@@ -88,21 +92,24 @@ export function ReservationDesk() {
           setDraft((current) => ({ ...current, tableId }));
         }}
       />
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-7">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <PartySize
+            restaurant={book.restaurant}
+            draft={draft}
+            onParty={(partySize) => {
+              setFlash(null);
+              setDraft((current) => ({ ...current, partySize }));
+            }}
+          />
+          <DateStrip date={book.date} />
+        </div>
         <TimePicker
           restaurant={book.restaurant}
           draft={draft}
           onPickSlot={(slotId) => {
             setFlash(null);
             setDraft((current) => ({ ...current, slotId }));
-          }}
-        />
-        <PartySize
-          restaurant={book.restaurant}
-          draft={draft}
-          onParty={(partySize) => {
-            setFlash(null);
-            setDraft((current) => ({ ...current, partySize }));
           }}
         />
         <ReservationSlip
@@ -114,8 +121,9 @@ export function ReservationDesk() {
           onConfirm={holdTable}
         />
         {flash ? <BookNotice tone={flash.tone}>{flash.text}</BookNotice> : null}
-        <p className="text-sm text-[color:var(--dust)]">
-          {confirmed.length} names on tonight&apos;s board.
+        <p className="text-sm text-muted">
+          {confirmed.length}{" "}
+          {confirmed.length === 1 ? "reservation" : "reservations"} tonight
         </p>
         <button
           type="button"
@@ -124,12 +132,12 @@ export function ReservationDesk() {
             setDraft(emptyDraft);
             setFlash({
               tone: "ok",
-              text: "The board is back to this evening's seed names.",
+              text: "Seed reservations restored.",
             });
           }}
-          className="self-start text-[0.7rem] tracking-[0.14em] uppercase underline decoration-[color:var(--tomato)] underline-offset-4"
+          className="self-start text-xs font-medium text-muted underline underline-offset-4 hover:text-ink"
         >
-          Restore seed book
+          Restore seed reservations
         </button>
       </div>
       <div className="lg:col-span-2">
