@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  cancelReservation,
   confirmReservation,
   copperSpoon,
   loadBook,
@@ -15,6 +16,7 @@ import { FloorPlan } from "./FloorPlan";
 import { PartySize } from "./PartySize";
 import { ReservationSlip } from "./ReservationSlip";
 import { TimePicker } from "./TimePicker";
+import { TonightBook } from "./TonightBook";
 
 const emptyDraft: BookingDraft = {
   tableId: null,
@@ -57,6 +59,17 @@ export function ReservationDesk() {
     setDraft({ ...emptyDraft, slotId: draft.slotId, partySize: draft.partySize });
     setFlash(`Table held for ${result.reservation.guestName}.`);
     setBusy(false);
+  }
+
+  function crossOut(id: string) {
+    const result = cancelReservation(book.reservations, id);
+    if (!result.ok) {
+      setFlash(result.message);
+      return;
+    }
+    persistBook(result.reservations);
+    setBook({ ...book, reservations: result.reservations });
+    setFlash("That table is back on the floor.");
   }
 
   return (
@@ -111,6 +124,13 @@ export function ReservationDesk() {
         <p className="text-sm italic text-[color:var(--smoke)]">
           {confirmed.length} names in tonight&apos;s book.
         </p>
+      </div>
+      <div className="lg:col-span-2">
+        <TonightBook
+          restaurant={book.restaurant}
+          reservations={book.reservations}
+          onCancel={crossOut}
+        />
       </div>
     </div>
   );
