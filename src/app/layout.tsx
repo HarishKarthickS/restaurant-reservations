@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Newsreader } from "next/font/google";
+import { Kalam, Karla } from "next/font/google";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
+const display = Kalam({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["400", "700"],
 });
 
-const body = Newsreader({
+const body = Karla({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
