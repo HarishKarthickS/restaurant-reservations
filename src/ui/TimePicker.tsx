@@ -13,13 +13,13 @@ export function TimePicker({
 }) {
   return (
     <fieldset>
-      <legend className="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-[color:var(--tomato)]">
-        Seatings
+      <legend className="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-muted">
+        Time
       </legend>
-      <p className="mb-3 font-[family-name:var(--font-display)] text-2xl text-[color:var(--chalk)]">
-        What time?
+      <p className="mb-3 font-[family-name:var(--font-display)] text-2xl text-ink">
+        Available times
       </p>
-      <div className="grid grid-cols-4 gap-2">
+      <div className="flex flex-wrap gap-2">
         {restaurant.slots.map((slot) => {
           const selected = draft.slotId === slot.id;
           return (
@@ -28,7 +28,7 @@ export function TimePicker({
               type="button"
               data-on={selected ? "true" : "false"}
               onClick={() => onPickSlot(slot.id)}
-              className="chalk-box rounded-sm px-2 py-2.5 text-sm tracking-wide transition"
+              className="chip rounded-full px-3.5 py-2 text-sm tabular-nums transition"
             >
               {slot.label}
             </button>

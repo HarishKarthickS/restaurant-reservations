@@ -22,67 +22,59 @@ export function ReservationSlip({
 
   return (
     <form
-      className="relative"
       onSubmit={(event) => {
         event.preventDefault();
         onConfirm();
       }}
     >
-      <p className="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-[color:var(--tomato)]">
-        Specials slip
+      <p className="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-muted">
+        Details
       </p>
-      <h2 className="mb-4 font-[family-name:var(--font-display)] text-3xl text-[color:var(--chalk)]">
-        Chalk the name
+      <h2 className="mb-4 font-[family-name:var(--font-display)] text-2xl text-ink">
+        Confirm
       </h2>
       <label className="mb-3 block">
-        <span className="mb-1 block text-[0.68rem] tracking-[0.16em] uppercase text-[color:var(--dust)]">
-          Guest
-        </span>
+        <span className="mb-1 block text-xs font-medium text-muted">Guest name</span>
         <input
           value={draft.guestName}
           onChange={(event) => onName(event.target.value)}
           placeholder="e.g. S. Iyer"
-          className="chalk-box w-full rounded-sm bg-transparent px-3 py-2 outline-none placeholder:text-[color:var(--dust)]"
+          className="w-full rounded-lg border border-line bg-paper px-3 py-2.5 outline-none ring-accent/30 placeholder:text-muted/70 focus:ring-2"
           autoComplete="name"
         />
       </label>
       <label className="mb-4 block">
-        <span className="mb-1 block text-[0.68rem] tracking-[0.16em] uppercase text-[color:var(--dust)]">
-          Kitchen note
-        </span>
+        <span className="mb-1 block text-xs font-medium text-muted">Note</span>
         <textarea
           value={draft.note}
           onChange={(event) => onNote(event.target.value)}
           placeholder="Allergies, high chair, anniversary…"
           rows={2}
-          className="chalk-box w-full resize-none rounded-sm bg-transparent px-3 py-2 outline-none placeholder:text-[color:var(--dust)]"
+          className="w-full resize-none rounded-lg border border-line bg-paper px-3 py-2.5 outline-none ring-accent/30 placeholder:text-muted/70 focus:ring-2"
         />
       </label>
-      <dl
-        className="mb-5 grid grid-cols-3 gap-2 border-y py-3 text-sm"
-        style={{ borderColor: "rgba(244,240,228,0.18)" }}
-      >
+      <dl className="mb-5 grid grid-cols-3 gap-2 border-y border-line py-3 text-sm">
         <div>
-          <dt className="text-[0.62rem] uppercase tracking-[0.16em] text-[color:var(--dust)]">
+          <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted">
             Table
           </dt>
-          <dd className="font-[family-name:var(--font-display)] text-lg">
+          <dd className="mt-0.5 font-[family-name:var(--font-display)] text-lg">
             {table ? table.label : "—"}
           </dd>
         </div>
         <div>
-          <dt className="text-[0.62rem] uppercase tracking-[0.16em] text-[color:var(--dust)]">
+          <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted">
             Time
           </dt>
-          <dd className="font-[family-name:var(--font-display)] text-lg">
+          <dd className="mt-0.5 font-[family-name:var(--font-display)] text-lg">
             {slot ? slot.label : "—"}
           </dd>
         </div>
         <div>
-          <dt className="text-[0.62rem] uppercase tracking-[0.16em] text-[color:var(--dust)]">
-            Covers
+          <dt className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted">
+            Guests
           </dt>
-          <dd className="font-[family-name:var(--font-display)] text-lg">
+          <dd className="mt-0.5 font-[family-name:var(--font-display)] text-lg">
             {draft.partySize}
           </dd>
         </div>
@@ -90,10 +82,9 @@ export function ReservationSlip({
       <button
         type="submit"
         disabled={busy}
-        className="w-full rounded-sm py-3 text-sm font-semibold tracking-[0.14em] uppercase transition hover:brightness-110 disabled:opacity-60"
-        style={{ background: "var(--tomato)", color: "var(--chalk)" }}
+        className="w-full rounded-full bg-accent py-3 text-sm font-semibold text-paper transition hover:brightness-110 disabled:opacity-60"
       >
-        Hold the table
+        Confirm reservation
       </button>
     </form>
   );
