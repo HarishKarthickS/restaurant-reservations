@@ -2,7 +2,7 @@
 
 Hold a table at **The Copper Spoon**, a neighborhood bistro on Lampwick Lane. Pick a seat on the floor, an evening seating, a party size, then ink the slip. Cross a name out if plans change. The book is seeded with tonight’s names and stays in your browser.
 
-This is a vertical slice: domain rules, seed data, and a warm paper-and-brass UI. No accounts, no kitchen printer.
+This is a vertical slice: domain rules, seed data, and a zinc chalkboard UI (hand specials in Kalam, Karla copy, tomato chalk). No accounts, no kitchen printer.
 
 ![The Copper Spoon reservation floor](docs/floor.png)
 
@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). You should see a cream floor plan, half-hour seatings from 5:30 to 9:00, and two names already in the book (Anand Rao, Mira Feldman).
+Open [http://localhost:3000](http://localhost:3000). You should see a dark-green specials board with chalk-box tables and seatings from 5:30 to 9:00, and two names already in the book (Anand Rao, Mira Feldman).
 
 Hold a table: choose a free seat, a time, a cover count, a name, then **Hold the table**. **Cross out** frees it. **Restore seed book** wipes local changes.
 
