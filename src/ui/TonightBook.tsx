@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyBook } from "./BookNotice";
 import { findSlot, findTable, type Reservation, type Restaurant } from "@/domain";
 
 export function TonightBook({
@@ -22,6 +23,9 @@ export function TonightBook({
       <h2 className="mb-4 font-[family-name:var(--font-display)] text-3xl italic">
         Names we are holding
       </h2>
+      {live.length === 0 ? (
+        <EmptyBook />
+      ) : (
       <ul className="divide-y" style={{ borderColor: "rgba(38,20,14,0.1)" }}>
         {live.map((reservation) => {
           const table = findTable(restaurant, reservation.tableId);
@@ -53,6 +57,7 @@ export function TonightBook({
           );
         })}
       </ul>
+      )}
       {cancelled.length > 0 ? (
         <p className="mt-4 text-sm italic text-[color:var(--smoke)]">
           {cancelled.length} crossed out{" "}
