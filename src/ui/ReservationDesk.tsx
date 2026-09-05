@@ -114,8 +114,8 @@ export function ReservationDesk() {
           onConfirm={holdTable}
         />
         {flash ? <BookNotice tone={flash.tone}>{flash.text}</BookNotice> : null}
-        <p className="text-sm italic text-[color:var(--smoke)]">
-          {confirmed.length} names in tonight&apos;s book.
+        <p className="text-sm text-[color:var(--dust)]">
+          {confirmed.length} names on tonight&apos;s board.
         </p>
         <button
           type="button"
@@ -124,10 +124,10 @@ export function ReservationDesk() {
             setDraft(emptyDraft);
             setFlash({
               tone: "ok",
-              text: "The book is back to this evening's seed names.",
+              text: "The board is back to this evening's seed names.",
             });
           }}
-          className="self-start text-[0.7rem] tracking-[0.16em] uppercase underline decoration-[color:var(--brass)] underline-offset-4"
+          className="self-start text-[0.7rem] tracking-[0.14em] uppercase underline decoration-[color:var(--tomato)] underline-offset-4"
         >
           Restore seed book
         </button>
