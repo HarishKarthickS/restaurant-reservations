@@ -2,21 +2,17 @@ import type { Restaurant } from "@/domain";
 
 export function Masthead({ restaurant }: { restaurant: Restaurant }) {
   return (
-    <header className="wipe-in mb-8 text-center">
-      <p className="mb-2 text-[0.7rem] font-semibold tracking-[0.28em] uppercase text-[color:var(--tomato)]">
-        Tonight&apos;s specials · {restaurant.neighborhood}
+    <header className="rise-in mb-8">
+      <p className="mb-2 text-[0.68rem] font-semibold tracking-[0.18em] uppercase text-accent">
+        {restaurant.neighborhood}
       </p>
-      <h1 className="font-[family-name:var(--font-display)] text-5xl font-bold leading-none text-[color:var(--chalk)] sm:text-7xl">
+      <h1 className="font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-ink sm:text-5xl">
         {restaurant.name}
       </h1>
-      <p className="mx-auto mt-3 max-w-xl text-base text-[color:var(--chalk-muted)] sm:text-lg">
-        {restaurant.tagline}
-      </p>
-      <p className="mt-2 font-[family-name:var(--font-display)] text-lg text-[color:var(--chalk)]">
+      <p className="mt-2 max-w-xl text-base text-muted">{restaurant.tagline}</p>
+      <p className="mt-1 text-sm text-muted">
         {restaurant.address}
-      </p>
-      <div className="mx-auto mt-5 h-[3px] w-24 rounded-full bg-[color:var(--tomato)]" />
-      <p className="mt-4 text-[0.72rem] tracking-[0.18em] uppercase text-[color:var(--dust)]">
+        <span className="mx-2 text-line">·</span>
         {restaurant.openLabel}
       </p>
     </header>

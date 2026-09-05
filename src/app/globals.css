@@ -1,27 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --board: #163526;
-  --board-deep: #0c1f16;
-  --zinc: #9aa0a4;
-  --zinc-edge: #5c6368;
-  --chalk: #f4f0e4;
-  --chalk-muted: #c5c0b0;
-  --tomato: #e23d28;
-  --dust: #7a8880;
-  --held: #c44532;
+  --ink: #111111;
+  --paper: #ffffff;
+  --canvas: #f4f4f2;
+  --muted: #6f6f6f;
+  --line: #e8e8e6;
+  --accent: #e31c3d;
 }
 
 @theme inline {
-  --color-board: var(--board);
-  --color-board-deep: var(--board-deep);
-  --color-zinc: var(--zinc);
-  --color-zinc-edge: var(--zinc-edge);
-  --color-chalk: var(--chalk);
-  --color-chalk-muted: var(--chalk-muted);
-  --color-tomato: var(--tomato);
-  --color-dust: var(--dust);
-  --color-held: var(--held);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-canvas: var(--canvas);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
 }
@@ -31,22 +25,20 @@
 }
 
 html {
-  background: var(--board-deep);
+  background: var(--canvas);
 }
 
 body {
   margin: 0;
   min-height: 100%;
-  color: var(--chalk);
-  background:
-    radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.05), transparent 42%),
-    linear-gradient(180deg, var(--board-deep) 0%, #10261b 100%);
-  font-family: var(--font-body), Karla, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: var(--font-body), "DM Sans", sans-serif;
 }
 
 ::selection {
-  background: var(--tomato);
-  color: var(--chalk);
+  background: var(--accent);
+  color: var(--paper);
 }
 
 a {
@@ -60,10 +52,10 @@ select {
   font: inherit;
 }
 
-@keyframes wipe-in {
+@keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -71,36 +63,24 @@ select {
   }
 }
 
-.wipe-in {
-  animation: wipe-in 0.55s ease both;
+.rise-in {
+  animation: rise-in 0.4s ease both;
 }
 
-.zinc-frame {
-  border: 10px solid var(--zinc-edge);
-  box-shadow:
-    inset 0 0 0 3px var(--zinc),
-    inset 0 0 0 6px var(--zinc-edge),
-    0 18px 48px rgba(0, 0, 0, 0.45);
-  background:
-    radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.06), transparent 36%),
-    radial-gradient(ellipse at 82% 88%, rgba(0, 0, 0, 0.22), transparent 40%),
-    var(--board);
+.chip {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.chalk-box {
-  border: 2px solid rgba(244, 240, 228, 0.55);
-  background: transparent;
-  color: var(--chalk);
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.08);
+.chip[data-on="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.chalk-box[data-on="true"] {
-  border-color: var(--chalk);
-  background: rgba(244, 240, 228, 0.12);
-  color: var(--chalk);
-}
-
-.chalk-box[data-tomato="true"] {
-  border-color: var(--tomato);
-  color: var(--tomato);
+.chip:disabled,
+.chip[data-busy="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
