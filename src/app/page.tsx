@@ -10,7 +10,7 @@ export default function Home() {
       <RoomFrame>
         <ReservationDesk />
       </RoomFrame>
-      <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-[color:var(--linen)]/80">
+      <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-[color:var(--chalk-muted)]">
         {copperSpoon.kitchenNote}
       </p>
     </main>
