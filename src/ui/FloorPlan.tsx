@@ -9,10 +9,10 @@ import {
   type Table,
 } from "@/domain";
 
-const zoneHue: Record<Table["zone"], string> = {
-  window: "#6b1c26",
-  garden: "#3d4a30",
-  bar: "#8a6230",
+const zoneStroke: Record<Table["zone"], string> = {
+  window: "rgba(244,240,228,0.85)",
+  garden: "rgba(196,214,188,0.9)",
+  bar: "rgba(226,61,40,0.85)",
 };
 
 export function FloorPlan({
@@ -34,44 +34,45 @@ export function FloorPlan({
     <div>
       <div className="mb-3 flex items-end justify-between gap-4">
         <div>
-          <p className="text-[0.68rem] tracking-[0.32em] uppercase text-[color:var(--wine)]">
-            Tonight&apos;s floor
+          <p className="text-[0.68rem] font-semibold tracking-[0.22em] uppercase text-[color:var(--tomato)]">
+            Floor
           </p>
-          <h2 className="font-[family-name:var(--font-display)] text-3xl italic text-[color:var(--ink)]">
-            Pick a table
+          <h2 className="font-[family-name:var(--font-display)] text-3xl text-[color:var(--chalk)]">
+            Pick a box
           </h2>
         </div>
-        <ul className="hidden gap-3 text-[0.7rem] tracking-[0.12em] uppercase text-[color:var(--smoke)] sm:flex">
+        <ul className="hidden gap-4 text-[0.7rem] tracking-[0.12em] uppercase text-[color:var(--chalk-muted)] sm:flex">
           <li>Window</li>
           <li>Garden</li>
-          <li>Bar</li>
+          <li className="text-[color:var(--tomato)]">Bar</li>
         </ul>
       </div>
       <div
-        className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border"
+        className="relative aspect-[4/3] w-full overflow-hidden rounded-sm"
         style={{
-          borderColor: "rgba(38,20,14,0.18)",
+          border: "2px dashed rgba(244,240,228,0.35)",
           background:
-            "repeating-linear-gradient(90deg, rgba(61,74,48,0.07) 0 12px, transparent 12px 24px), linear-gradient(180deg, #d8c09a, #c9ab82)",
+            "repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(244,240,228,0.06) 28px), repeating-linear-gradient(90deg, transparent, transparent 27px, rgba(244,240,228,0.05) 28px), #143123",
         }}
       >
-        <p className="absolute left-3 top-2 text-[0.62rem] tracking-[0.28em] uppercase text-[color:var(--olive)]">
+        <p className="absolute left-3 top-2 font-[family-name:var(--font-display)] text-sm text-[color:var(--chalk-muted)]">
           Lampwick Lane
         </p>
-        <p className="absolute bottom-2 right-3 text-[0.62rem] tracking-[0.28em] uppercase text-[color:var(--wine)]">
-          Garden court
+        <p className="absolute bottom-2 right-3 font-[family-name:var(--font-display)] text-sm text-[color:var(--tomato)]">
+          garden court
         </p>
         {restaurant.tables.map((table) => {
           const selected = draft.tableId === table.id;
           const busy = taken.has(table.id);
           const tooSmall = draft.partySize > table.seats;
+          const size = table.shape === "booth" ? 56 : table.seats >= 6 ? 64 : 48;
           return (
             <button
               key={table.id}
               type="button"
               disabled={busy}
               onClick={() => onPickTable(table.id)}
-              className="absolute -translate-x-1/2 -translate-y-1/2 transition duration-200 disabled:cursor-not-allowed"
+              className="absolute -translate-x-1/2 -translate-y-1/2 transition duration-150 disabled:cursor-not-allowed"
               style={{
                 left: `${table.x}%`,
                 top: `${table.y}%`,
@@ -79,35 +80,26 @@ export function FloorPlan({
               aria-label={`Table ${table.label}, seats ${table.seats}${busy ? ", taken" : ""}`}
             >
               <span
-                className="flex items-center justify-center border-2 font-[family-name:var(--font-display)] text-lg font-semibold shadow-md"
+                className="flex items-center justify-center font-[family-name:var(--font-display)] text-lg font-bold"
                 style={{
-                  width: table.shape === "booth" ? 56 : table.seats >= 6 ? 64 : 48,
-                  height: table.shape === "booth" ? 36 : table.seats >= 6 ? 64 : 48,
-                  borderRadius:
-                    table.shape === "round"
-                      ? "999px"
-                      : table.shape === "booth"
-                        ? "10px 10px 4px 4px"
-                        : "8px",
+                  width: table.shape === "booth" ? 58 : size,
+                  height: table.shape === "booth" ? 38 : size,
+                  border: `2px solid ${busy ? "var(--held)" : selected ? "var(--chalk)" : zoneStroke[table.zone]}`,
                   background: busy
-                    ? "rgba(138,58,50,0.35)"
+                    ? "rgba(196,69,50,0.18)"
                     : selected
-                      ? "var(--candle)"
-                      : "rgba(241,226,200,0.92)",
-                  borderColor: busy
-                    ? "var(--taken)"
-                    : selected
-                      ? "var(--wine)"
-                      : zoneHue[table.zone],
-                  color: busy ? "var(--wine-deep)" : "var(--ink)",
-                  opacity: tooSmall && !selected ? 0.55 : 1,
-                  transform: selected ? "scale(1.08)" : "none",
+                      ? "rgba(244,240,228,0.14)"
+                      : "transparent",
+                  color: busy ? "var(--held)" : "var(--chalk)",
+                  opacity: tooSmall && !selected ? 0.45 : 1,
+                  transform: selected ? "scale(1.06)" : "none",
+                  boxShadow: selected ? "0 0 0 3px rgba(226,61,40,0.35)" : "none",
                 }}
               >
-                {table.label}
+                {busy ? "×" : table.label}
               </span>
-              <span className="mt-1 block text-center text-[0.62rem] text-[color:var(--ink)]/70">
-                {busy ? "held" : `${table.seats} seats`}
+              <span className="mt-1 block text-center text-[0.62rem] text-[color:var(--chalk-muted)]">
+                {busy ? "held" : `${table.seats}`}
               </span>
             </button>
           );

@@ -11,11 +11,11 @@ export function BookNotice({
   return (
     <p
       role={error ? "alert" : "status"}
-      className="rounded-md border px-3 py-2 text-sm leading-6"
+      className="rounded-sm border px-3 py-2 text-sm leading-6"
       style={{
-        borderColor: error ? "rgba(107,28,38,0.4)" : "rgba(61,74,48,0.35)",
-        background: error ? "rgba(107,28,38,0.1)" : "rgba(61,74,48,0.1)",
-        color: error ? "var(--wine-deep)" : "var(--olive)",
+        borderColor: error ? "var(--tomato)" : "rgba(244,240,228,0.4)",
+        background: error ? "rgba(226,61,40,0.12)" : "rgba(244,240,228,0.08)",
+        color: error ? "var(--tomato)" : "var(--chalk)",
       }}
     >
       {children}
@@ -26,15 +26,15 @@ export function BookNotice({
 export function EmptyBook() {
   return (
     <div
-      className="rounded-xl border border-dashed px-5 py-8 text-center"
-      style={{ borderColor: "rgba(38,20,14,0.22)" }}
+      className="rounded-sm border border-dashed px-5 py-8 text-center"
+      style={{ borderColor: "rgba(244,240,228,0.35)" }}
     >
-      <p className="font-[family-name:var(--font-display)] text-2xl italic">
-        The book is still empty
+      <p className="font-[family-name:var(--font-display)] text-2xl text-[color:var(--chalk)]">
+        Board is wiped clean
       </p>
-      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[color:var(--smoke)]">
-        First seating is at half past five. Choose a table on the floor, a time,
-        and a name — we will ink the slip before the bread comes out.
+      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[color:var(--chalk-muted)]">
+        First seating is at half past five. Circle a table box, a time box, and
+        a name — we chalk it before the bread comes out.
       </p>
     </div>
   );
@@ -42,9 +42,9 @@ export function EmptyBook() {
 
 export function FullSeating() {
   return (
-    <p className="mt-3 text-sm italic text-[color:var(--wine)]">
-      Every table at this seating is spoken for. Try the next half hour, or
-      ask the garden for a later turn.
+    <p className="mt-3 text-sm text-[color:var(--tomato)]">
+      Every box at this seating is spoken for. Try the next half hour, or ask
+      the garden for a later turn.
     </p>
   );
 }
