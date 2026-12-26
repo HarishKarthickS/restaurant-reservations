@@ -2,7 +2,7 @@
 
 Hold a table at **The Copper Spoon**, a neighborhood bistro on Lampwick Lane. Pick a seat, party size, date, and time, then confirm. Cancel if plans change. The book is seeded with tonight’s names and stays in your browser.
 
-This is a vertical slice: domain rules, seed data, and a Resy-style booking UI (Newsreader + DM Sans, black/white with one red accent). No accounts, no kitchen printer.
+The app combines seating and party-size rules, seed data, and a booking interface. Reservations are local to one browser.
 
 ![The Copper Spoon reservation floor](docs/floor.png)
 
